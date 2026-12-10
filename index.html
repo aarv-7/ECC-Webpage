@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#231934" />
+    <meta name="description" content="ENTC Coding Club — learn, build, and compete together." />
+    <title>ENTC Coding Club — Build what’s next</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Interactive Role Switcher Bar -->
+    <aside class="demo-bar" aria-label="Role Switcher">
+      <div class="demo-bar-inner">
+        <span class="demo-bar-label"><span>⌁</span> ACTIVE VIEW:</span>
+        <div class="demo-pills" role="radiogroup" aria-label="User role switcher">
+          <button class="demo-pill" type="button" data-role="visitor" aria-pressed="false">👁️ Visitor</button>
+          <button class="demo-pill active" type="button" data-role="member" aria-pressed="true">🎓 Student Member (Aarav)</button>
+          <button class="demo-pill" type="button" data-role="admin" aria-pressed="false">🛡️ Club Admin (Riya)</button>
+        </div>
+        <span class="demo-bar-note">Switch between Visitor, Member, and Admin views</span>
+      </div>
+    </aside>
+
+    <!-- Header Navigation -->
+    <header class="site-header page-wrap">
+      <a class="brand" href="#home" data-nav="home" aria-label="ENTC Coding Club home">
+        <img class="club-logo club-logo-dark" src="assets/ecc-mark.png" alt="" />
+        <img class="club-logo club-logo-light" src="assets/ecc-mark-light.png" alt="" />
+        <span class="brand-copy"><span class="brand-line-primary">ENTC</span><span class="brand-line-secondary">Coding Club</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <a class="active" href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#events" data-nav="events">Events</a>
+        <a href="#members" data-nav="members">Members</a>
+        <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
+        <a href="#admin" data-nav="admin" id="admin-nav-item" style="display:none;">Admin</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-icons" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.1 15.2A8.5 8.5 0 0 1 8.8 3.9 8.7 8.7 0 1 0 20.1 15.2Z"/></svg>
+          </span>
+        </button>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+
+      <!-- User Account Action Area in Masthead -->
+      <div class="masthead-join" id="header-user-container">
+        <!-- Injected via JavaScript based on active role -->
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================================== -->
+      <!-- VIEW 1: HOME PAGE                                              -->
+      <!-- ============================================================== -->
+      <div id="view-home" class="page-view active">
+        <!-- Hero Section -->
+        <section class="hero page-wrap" id="home">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> THE COMMUNITY FOR CURIOUS MINDS</div>
+            <h1>Think in code.<br /><span>Build what’s next.</span></h1>
+            <p class="hero-lede">The centralized platform for competitive programming, technical workshops, and student innovation in the Department of ENTC.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#events" data-nav="events">Explore Events & Contests <span aria-hidden="true">→</span></a>
+              <a class="button button-outline" href="#leaderboard" data-nav="leaderboard">Club Leaderboard <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-note">
+              <div class="avatar-stack"><span>AS</span><span>RK</span><span>MP</span><b>+</b></div>
+              <span>Made by students, for students · Department of ENTC</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Decorative code editor illustration">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="code-window">
+              <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>club.init()</span><span class="window-lock">⌁</span></div>
+              <div class="code-content">
+                <div class="code-line"><small>01</small><span class="syntax-purple">const</span> <span class="syntax-blue">community</span> <b>=</b> {</div>
+                <div class="code-line indent"><small>02</small><span class="syntax-cyan">learn</span>: <span class="syntax-green">"together"</span>,</div>
+                <div class="code-line indent"><small>03</small><span class="syntax-cyan">build</span>: <span class="syntax-green">"fearlessly"</span>,</div>
+                <div class="code-line indent"><small>04</small><span class="syntax-cyan">compete</span>: <span class="syntax-green">true</span>,</div>
+                <div class="code-line"><small>05</small>};</div>
+                <div class="code-line spacer"><small>06</small></div>
+                <div class="code-line"><small>07</small><span class="syntax-purple">await</span> <span class="syntax-blue">greatIdeas</span>.<span class="syntax-cyan">ship</span>();<span class="cursor"></span></div>
+              </div>
+              <div class="window-status"><span><i></i> All systems curious</span><span>UTF-8&nbsp; · &nbsp;JS</span></div>
+            </div>
+            <div class="floating-card float-top"><span class="float-icon purple">⌘</span><span><b>Build together</b><small>Ideas into impact</small></span></div>
+            <div class="floating-card float-bottom"><span class="float-icon cyan">↗</span><span><b>Keep leveling up</b><small>One challenge at a time</small></span></div>
+            <div class="hero-glow"></div>
+          </div>
+          <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><i></i><span>01 / 05</span></div>
+        </section>
+
+        <!-- Stat Strip -->
+        <section class="stat-strip page-wrap" aria-label="Club highlights">
+          <div><strong>80+<span>+</span></strong><small>Active club members</small></div>
+          <div><strong>12+<span>/yr</span></strong><small>Coding sprints & workshops</small></div>
+          <div><strong>24<span>/7</span></strong><small>Ideas & peer support</small></div>
+          <div class="strip-quote"><span>“</span><p>Start where you are.<br />Build with what you have.</p></div>
+        </section>
+
+        <!-- Live Announcement Banner (FR-02 & FR-11) -->
+        <div class="page-wrap">
+          <div class="announcements-strip" id="home-announcement-banner">
+            <div class="announcement-main">
+              <span class="announcement-tag">ANNOUNCEMENT</span>
+              <span id="announcement-text">🏆 HackerRank CodeRush Fall Sprint 2026 is LIVE! Link your HackerRank username to claim leaderboard points.</span>
+            </div>
+            <a class="text-link" href="#events" data-nav="events">View Contest <span>↗</span></a>
+          </div>
+        </div>
+
+        <!-- About heading -->
+        <section class="section page-wrap about-heading-only" id="about">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">01 — WHO WE ARE & MISSION</div>
+              <h2>Curiosity is our<br /><span>common language.</span></h2>
+            </div>
+            <p>The ENTC Coding Club bridges the gap between hardware intuition and software craft. We organize hands-on technical bootcamps, competitive programming sprints on HackerRank, and collaborative open-source sprints.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- VIEW 2: DEDICATED EVENTS & CONTESTS PAGE (FR-06 & FR-07)       -->
+      <!-- ============================================================== -->
+      <div id="view-events" class="page-view">
+        <div class="page-wrap">
+          <header class="page-header-section">
+            <div class="page-header-flex">
+              <div class="page-header-text">
+                <div class="eyebrow">02 — SCHEDULE & COMPETITIONS</div>
+                <h1>Events & <span>Coding Contests</span></h1>
+                <p>Register for upcoming algorithmic contests, hands-on technical workshops, and club activities. Verified results feed directly into your profile and the club leaderboard.</p>
+              </div>
+              <button class="button button-primary" type="button" id="events-create-btn" style="display:none;">+ Create New Event</button>
+            </div>
+          </header>
+
+          <!-- Status Tabs (Upcoming, Ongoing, Completed per Section 1.5) -->
+          <div class="status-tabs" role="tablist">
+            <button class="status-tab-btn active" type="button" data-status-tab="upcoming">Upcoming Events <span id="count-tab-upcoming">4</span></button>
+            <button class="status-tab-btn" type="button" data-status-tab="ongoing">Ongoing & Live <span id="count-tab-ongoing">1</span></button>
+            <button class="status-tab-btn" type="button" data-status-tab="completed">Completed & Results <span id="count-tab-completed">2</span></button>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="filter-toolbar">
+            <div class="filter-group-left">
+              <div class="search-box">
+                <input type="text" id="event-search-input" placeholder="Search events by title or keyword..." />
+              </div>
+              <select class="select-filter" id="event-category-select" aria-label="Filter events by category">
+                <option value="all">All Categories</option>
+                <option value="contest">Coding Contests</option>
+                <option value="workshop">Workshops</option>
+                <option value="hackathon">Hackathons</option>
+                <option value="activity">Club Activities</option>
+              </select>
+            </div>
+            <div class="event-count-note" id="event-count-label" style="font-family:var(--mono);font-size:11px;color:var(--muted);">Showing events</div>
+          </div>
+
+          <!-- Dynamic Events Grid -->
+          <div class="events-full-grid" id="events-grid-container">
+            <!-- Dynamically populated via app.js -->
+          </div>
+
+          <div class="empty-state" id="events-empty-state" style="display:none;">
+            <div class="empty-state-icon">📅</div>
+            <h3>No events found</h3>
+            <p>Try adjusting your category filter, status tab, or search keywords.</p>
+            <button class="button button-small button-outline" id="events-reset-filter-btn" type="button">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- VIEW 3: DEDICATED MEMBER DIRECTORY PAGE (FR-04 & FR-05)        -->
+      <!-- ============================================================== -->
+      <div id="view-members" class="page-view">
+        <div class="page-wrap">
+          <header class="page-header-section">
+            <div class="page-header-flex">
+              <div class="page-header-text">
+                <div class="eyebrow">03 — COMMUNITY & ROSTER</div>
+                <h1>Member <span>Directory</span></h1>
+                <p>Browse registered ENTC club members, discover peer interests and tech stacks, and check out verified HackerRank handles and accomplishments.</p>
+              </div>
+            </div>
+          </header>
+
+          <!-- Search and Multi-filter Toolbar -->
+          <div class="filter-toolbar">
+            <div class="filter-group-left">
+              <div class="search-box">
+                <input type="text" id="member-search-input" placeholder="Search by name, handle, or skill..." />
+              </div>
+              <select class="select-filter" id="member-year-select" aria-label="Filter by academic year">
+                <option value="all">All Academic Years</option>
+                <option value="FE">First Year (FE)</option>
+                <option value="SE">Second Year (SE)</option>
+                <option value="TE">Third Year (TE)</option>
+                <option value="BE">Fourth Year (BE)</option>
+              </select>
+              <select class="select-filter" id="member-dept-select" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+                <option value="ENTC">ENTC</option>
+                <option value="Computer">Computer</option>
+                <option value="IT">IT</option>
+              </select>
+              <select class="select-filter" id="member-role-select" aria-label="Filter by role">
+                <option value="all">All Roles</option>
+                <option value="Lead">Leads</option>
+                <option value="Coordinator">Coordinators</option>
+                <option value="Member">Members</option>
+              </select>
+              <select class="select-filter" id="member-sort-select" aria-label="Sort members">
+                <option value="points">Sort: Most Club Points</option>
+                <option value="name">Sort: Name (A-Z)</option>
+                <option value="year">Sort: Academic Year</option>
+              </select>
+            </div>
+            <div class="event-count-note" id="member-count-label" style="font-family:var(--mono);font-size:11px;color:var(--muted);">Showing members</div>
+          </div>
+
+          <!-- Members Grid -->
+          <div class="members-full-grid" id="members-grid-container">
+            <!-- Dynamically populated via app.js -->
+          </div>
+
+          <div class="empty-state" id="members-empty-state" style="display:none;">
+            <div class="empty-state-icon">👥</div>
+            <h3>No members match your criteria</h3>
+            <p>Try searching with another name or resetting the filters.</p>
+            <button class="button button-small button-outline" id="members-reset-filter-btn" type="button">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- VIEW 4: DEDICATED LEADERBOARD PAGE (FR-09 & FR-10)             -->
+      <!-- ============================================================== -->
+      <div id="view-leaderboard" class="page-view">
+        <div class="page-wrap">
+          <header class="page-header-section">
+            <div class="page-header-flex">
+              <div class="page-header-text">
+                <div class="eyebrow">04 — COMPETITIVE PROGRAMMING</div>
+                <h1>Club <span>Leaderboard</span></h1>
+                <p>Track student performance across official contests. Rankings are calculated strictly from verified HackerRank submissions and finalized contest results.</p>
+              </div>
+              <button class="button button-small button-outline" type="button" id="open-scoring-rules-btn">
+                <span>ℹ️</span> Scoring Rules & Tie-breakers
+              </button>
+            </div>
+          </header>
+
+          <!-- Board Mode Selector: Overall Cumulative vs Specific Contest -->
+          <div class="filter-toolbar">
+            <div class="filter-group-left">
+              <select class="select-filter" id="leaderboard-mode-select" aria-label="Select leaderboard scope" style="font-weight:700;">
+                <option value="overall">Cumulative Club Leaderboard</option>
+                <option value="contest-1">Contest: CodeRush Fall Sprint</option>
+                <option value="contest-2">Contest: Algorithm Arena #3 (DP)</option>
+              </select>
+
+              <!-- Timeframe Filters (Active for Overall Board) -->
+              <div class="event-filters" id="leaderboard-period-filters" style="margin:0;">
+                <button class="filter-chip is-active" type="button" data-period="all">All-Time</button>
+                <button class="filter-chip" type="button" data-period="year">Academic Year</button>
+                <button class="filter-chip" type="button" data-period="semester">Semester</button>
+                <button class="filter-chip" type="button" data-period="month">Monthly</button>
+              </div>
+
+              <select class="select-filter" id="leaderboard-dept-select" aria-label="Filter leaderboard by department">
+                <option value="all">All Depts</option>
+                <option value="ENTC">ENTC Only</option>
+                <option value="Computer">Computer</option>
+                <option value="IT">IT</option>
+              </select>
+            </div>
+            <div class="search-box">
+              <input type="text" id="leaderboard-search-input" placeholder="Search participant..." />
+            </div>
+          </div>
+
+          <!-- Top 3 Podium Display (FR-09 & Section 4.3) -->
+          <div class="podium-container" id="leaderboard-podium">
+            <!-- Dynamically populated via app.js -->
+          </div>
+
+          <!-- Full Responsive Leaderboard Data Table -->
+          <div class="data-table-wrap">
+            <table class="data-table" id="leaderboard-table">
+              <thead>
+                <tr>
+                  <th style="width:70px;">Rank</th>
+                  <th>Member</th>
+                  <th>Department & Year</th>
+                  <th>HackerRank Handle</th>
+                  <th style="text-align:right;">Problems</th>
+                  <th style="text-align:right;">Contest Score</th>
+                  <th style="text-align:right;">Club Points</th>
+                  <th style="text-align:center;width:100px;">Profile</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-table-body">
+                <!-- Dynamically populated via app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="events-footnote" style="margin-bottom:48px;">
+            <span class="pulse"></span> 
+            <span>Last synchronized & calculated from verified contest results · Tie rules: Total penalty time, then earliest final problem solved.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- VIEW 5: DEDICATED ADMIN DASHBOARD (FR-11, Flow 3.5 & TRD 2.4)   -->
+      <!-- ============================================================== -->
+      <div id="view-admin" class="page-view">
+        <div class="page-wrap admin-portal">
+          <header class="page-header-section">
+            <div class="page-header-flex">
+              <div class="page-header-text">
+                <div class="eyebrow" style="color:var(--pink);">05 — CLUB OPERATIONS & PERMISSIONS</div>
+                <h1>Admin <span>Dashboard</span></h1>
+                <p>Review contest submissions, manage event registrations, modify student permissions, and audit all club activity.</p>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button class="button button-small button-primary" type="button" id="admin-create-event-btn">+ New Event</button>
+                <button class="button button-small button-outline" type="button" id="admin-post-announcement-btn">📢 Post Announcement</button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Summary KPI Cards (FR-11) -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">TOTAL MEMBERS</span>
+              <span class="metric-value" id="kpi-members-count">84</span>
+              <small style="font-size:10px;color:var(--muted);">+12 joined this semester</small>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">ACTIVE EVENTS & CONTESTS</span>
+              <span class="metric-value" id="kpi-events-count">6</span>
+              <small style="font-size:10px;color:var(--muted);">1 currently live on HackerRank</small>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">TOTAL REGISTRATIONS</span>
+              <span class="metric-value" id="kpi-registrations-count">186</span>
+              <small style="font-size:10px;color:var(--muted);">Across all past & upcoming events</small>
+            </div>
+            <div class="metric-card highlight">
+              <span class="metric-label">PENDING CONTEST REVIEWS</span>
+              <span class="metric-value" id="kpi-pending-count">3</span>
+              <small style="font-size:10px;color:var(--pink);">Requires admin verification</small>
+            </div>
+          </div>
+
+          <!-- Admin Subnavigation Tabs -->
+          <div class="admin-subnav" role="tablist">
+            <button class="admin-subnav-btn active" type="button" data-admin-panel="verification">
+              Contest Result Verification (<span id="admin-pending-badge">3</span>)
+            </button>
+            <button class="admin-subnav-btn" type="button" data-admin-panel="events">
+              Manage Events & Contests
+            </button>
+            <button class="admin-subnav-btn" type="button" data-admin-panel="roles">
+              Member Roles & Permissions
+            </button>
+            <button class="admin-subnav-btn" type="button" data-admin-panel="announcements">
+              Announcements
+            </button>
+            <button class="admin-subnav-btn" type="button" data-admin-panel="audit">
+              Audit Logs (Live)
+            </button>
+          </div>
+
+          <!-- PANEL 1: Contest Result Verification (Flow 3.4 & TRD 2.4) -->
+          <div class="admin-panel active" id="admin-panel-verification">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:24px;">
+              <h3 style="margin:0 0 6px;font-size:15px;">Pending Contest Result Queue</h3>
+              <p style="color:var(--muted);font-size:11px;margin:0 0 16px;">
+                As mandated by the blueprint, contest imports or manual entries must be verified before anything reaches the official leaderboard. Approving an entry publishes the points and triggers leaderboard recalculation.
+              </p>
+              <div class="data-table-wrap" style="margin-bottom:0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Contest</th>
+                      <th>Student Member</th>
+                      <th>HackerRank Handle</th>
+                      <th style="text-align:right;">Official Rank</th>
+                      <th style="text-align:right;">Solved</th>
+                      <th style="text-align:right;">Club Points</th>
+                      <th>Verification Status</th>
+                      <th style="text-align:center;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-verification-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: Events Management -->
+          <div class="admin-panel" id="admin-panel-events">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event Title</th>
+                    <th>Category</th>
+                    <th>Date & Time</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th style="text-align:center;">Change Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-events-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 3: Member Roles & Permissions (FR-11) -->
+          <div class="admin-panel" id="admin-panel-roles">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Member Name</th>
+                    <th>Email</th>
+                    <th>Department & Year</th>
+                    <th>Assigned Role</th>
+                    <th>Account Status</th>
+                    <th style="text-align:center;">Update</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-roles-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 4: Announcements Manager -->
+          <div class="admin-panel" id="admin-panel-announcements">
+            <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:24px;">
+              <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;">
+                <h3 style="margin:0 0 12px;font-size:14px;">Publish Announcement</h3>
+                <form id="form-new-announcement">
+                  <div class="form-group">
+                    <label class="form-label">Announcement Title</label>
+                    <input class="form-input" type="text" id="ann-title" placeholder="e.g. Workshop schedule update" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Message / Details</label>
+                    <textarea class="form-textarea" id="ann-body" rows="3" placeholder="Write announcement text..." required></textarea>
+                  </div>
+                  <button class="button button-small button-primary" type="submit" style="width:100%;">Publish Announcement</button>
+                </form>
+              </div>
+              <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;">
+                <h3 style="margin:0 0 12px;font-size:14px;">Active Announcements</h3>
+                <div id="admin-announcements-list" style="display:flex;flex-direction:column;gap:12px;">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 5: Audit Log History (Flow 3.5 & TRD 5.2) -->
+          <div class="admin-panel" id="admin-panel-audit">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;">
+              <h3 style="margin:0 0 6px;font-size:15px;">System Audit History</h3>
+              <p style="color:var(--muted);font-size:11px;margin:0 0 16px;">
+                Every administrative action (event status change, result verification, role alteration) is timestamped and recorded.
+              </p>
+              <div class="data-table-wrap" style="margin-bottom:0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Actor</th>
+                      <th>Action</th>
+                      <th>Entity Affected</th>
+                      <th>Result</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-audit-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer page-wrap">
+      <a class="brand" href="#home" data-nav="home" aria-label="ENTC Coding Club home">
+        <img class="club-logo club-logo-dark" src="assets/ecc-mark.png" alt="" />
+        <img class="club-logo club-logo-light" src="assets/ecc-mark-light.png" alt="" />
+        <span class="brand-copy"><span class="brand-line-primary">ENTC</span><span class="brand-line-secondary">Coding Club</span></span>
+      </a>
+      <span class="footer-center">Made with curiosity &nbsp;·&nbsp; Department of ENTC</span>
+      <div class="footer-links">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#events" data-nav="events">Events</a>
+        <a href="#members" data-nav="members">Directory</a>
+        <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
+      </div>
+      <span class="footer-copy">© 2026 ENTC CODING CLUB</span>
+    </footer>
+
+    <!-- ============================================================== -->
+    <!-- INTERACTIVE MODALS (Blueprint Functional Deliverables)         -->
+    <!-- ============================================================== -->
+
+    <!-- Modal 1: Auth (Sign In / Sign Up) -->
+    <div class="modal-overlay" id="modal-auth">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div style="display:flex;gap:12px;">
+            <button class="status-tab-btn active" id="auth-tab-signin" type="button" style="padding:0;border:0;">Sign In</button>
+            <button class="status-tab-btn" id="auth-tab-signup" type="button" style="padding:0;border:0;">Create Account</button>
+          </div>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-auth">✕</button>
+        </div>
+        <div class="modal-body">
+          <!-- Sign In Form -->
+          <form id="form-signin">
+            <div class="form-group">
+              <label class="form-label">College Email</label>
+              <input class="form-input" type="email" id="signin-email" placeholder="student@college.edu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input class="form-input" type="password" id="signin-password" placeholder="••••••••" required />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:11px;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" checked /> Remember session
+              </label>
+              <a href="#" style="color:var(--pink);" onclick="alert('Password reset link sent to registered email.');return false;">Forgot password?</a>
+            </div>
+            <button class="button button-primary" type="submit" style="width:100%;">Sign In</button>
+            <div style="margin-top:16px;text-align:center;font-size:11px;color:var(--muted);">
+              Quick demo login: 
+              <a href="#" id="quick-login-student" style="color:var(--cyan);text-decoration:underline;">Student (Aarav)</a> | 
+              <a href="#" id="quick-login-admin" style="color:var(--pink);text-decoration:underline;">Admin (Riya)</a>
+            </div>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form id="form-signup" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" id="signup-name" placeholder="Aarav Shah" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">College Email Address</label>
+              <input class="form-input" type="email" id="signup-email" placeholder="aarav.s@entc.college.edu" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Department</label>
+                <select class="form-select" id="signup-dept">
+                  <option value="ENTC">ENTC</option>
+                  <option value="Computer">Computer</option>
+                  <option value="IT">IT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Academic Year</label>
+                <select class="form-select" id="signup-year">
+                  <option value="FE">First Year (FE)</option>
+                  <option value="SE">Second Year (SE)</option>
+                  <option value="TE" selected>Third Year (TE)</option>
+                  <option value="BE">Fourth Year (BE)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">HackerRank Username</label>
+              <input class="form-input" type="text" id="signup-hackerrank" placeholder="aarav_coder" />
+              <div class="form-help">Used to link contest submissions to the club leaderboard.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Create Password</label>
+              <input class="form-input" type="password" id="signup-password" placeholder="Min. 8 characters" required />
+            </div>
+            <button class="button button-primary" type="submit" style="width:100%;">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Event Details & Interactive Registration (Flow 3.3) -->
+    <div class="modal-overlay" id="modal-event-detail">
+      <div class="modal-dialog modal-dialog-large">
+        <div class="modal-header">
+          <span class="badge" id="modal-event-category-badge">CATEGORY</span>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-event-detail">✕</button>
+        </div>
+        <div class="modal-body" id="modal-event-body">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Member Profile Viewer (FR-05) -->
+    <div class="modal-overlay" id="modal-profile">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <span class="eyebrow" style="margin:0;">MEMBER PROFILE</span>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-profile">✕</button>
+        </div>
+        <div class="modal-body" id="modal-profile-body">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 4: Edit Profile (FR-01, FR-05) -->
+    <div class="modal-overlay" id="modal-edit-profile">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 style="font-size:16px;">Edit Your Profile</h2>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-edit-profile">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="form-edit-profile">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" id="edit-name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bio & Interests</label>
+              <textarea class="form-textarea" id="edit-bio" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">HackerRank Username (For Contest Sync)</label>
+              <input class="form-input" type="text" id="edit-hackerrank" placeholder="e.g. aarav_coder" />
+              <div class="form-help">Ensure this matches your HackerRank profile for automatic result verification.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Technical Skills (comma separated)</label>
+              <input class="form-input" type="text" id="edit-skills" placeholder="C++, Python, React, Algorithms" />
+            </div>
+            <div class="form-group" style="padding-top:8px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+                <input type="checkbox" id="edit-hide-email" checked /> 
+                <span>Keep email hidden on public member directory (Privacy protection)</span>
+              </label>
+            </div>
+            <button class="button button-primary" type="submit" style="width:100%;margin-top:8px;">Save Profile Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 5: Scoring Rules & Tie-breakers (Section 5.3) -->
+    <div class="modal-overlay" id="modal-scoring-rules">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 style="font-size:16px;">Leaderboard Scoring & Tie Rules</h2>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-scoring-rules">✕</button>
+        </div>
+        <div class="modal-body">
+          <h4 style="margin:0 0 8px;color:var(--pink);">Official Points Calculation</h4>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">
+            The club leaderboard is never manually edited. Points accrue strictly through verified contest results.
+          </p>
+          <ul style="padding-left:18px;font-size:12px;color:#d5cfdf;line-height:1.8;margin-bottom:18px;">
+            <li><strong>Contest Participation:</strong> 50 Club Points for submitting at least 1 verified solution.</li>
+            <li><strong>Easy Problem:</strong> +20 Club Points</li>
+            <li><strong>Medium Problem:</strong> +50 Club Points</li>
+            <li><strong>Hard Problem:</strong> +100 Club Points</li>
+            <li><strong>Podium Rank Bonus:</strong> 1st (+150 pts), 2nd (+100 pts), 3rd (+75 pts).</li>
+          </ul>
+
+          <h4 style="margin:0 0 8px;color:var(--cyan);">Tie-Breaking Criteria</h4>
+          <ol style="padding-left:18px;font-size:12px;color:#d5cfdf;line-height:1.8;">
+            <li>Cumulative solving score across eligible contests.</li>
+            <li>HackerRank time penalty (earliest successful submission).</li>
+            <li>Highest score achieved on the contest's hardest problem.</li>
+          </ol>
+        </div>
+        <div class="modal-footer">
+          <button class="button button-small button-outline" type="button" data-close-modal="modal-scoring-rules">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 6: Create Event (Admin) -->
+    <div class="modal-overlay" id="modal-create-event">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 style="font-size:16px;">Create New Event / Contest</h2>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-create-event">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="form-create-event">
+            <div class="form-group">
+              <label class="form-label">Event Title</label>
+              <input class="form-input" type="text" id="new-event-title" placeholder="e.g. Winter Code Sprint 2026" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="new-event-category">
+                  <option value="contest">Coding Contest</option>
+                  <option value="workshop">Workshop</option>
+                  <option value="hackathon">Hackathon</option>
+                  <option value="activity">Club Activity</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Seat Capacity</label>
+                <input class="form-input" type="number" id="new-event-capacity" value="60" min="10" required />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Date & Time</label>
+                <input class="form-input" type="text" id="new-event-date" placeholder="e.g. Dec 18 · 2:00 PM" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Venue or Platform</label>
+                <input class="form-input" type="text" id="new-event-venue" placeholder="e.g. HackerRank Online / Lab 204" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description & Syllabus</label>
+              <textarea class="form-textarea" id="new-event-desc" rows="3" placeholder="Explain what participants will do..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Eligibility</label>
+              <input class="form-input" type="text" id="new-event-eligibility" value="Open to all ENTC & Computer students" />
+            </div>
+            <button class="button button-primary" type="submit" style="width:100%;">Publish Event</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 7: Account Settings & Confirmed Deletion (FR-12 & Flow 3.2) -->
+    <div class="modal-overlay" id="modal-account-settings">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 style="font-size:16px;">Account Settings</h2>
+          <button class="modal-close-btn" type="button" data-close-modal="modal-account-settings">✕</button>
+        </div>
+        <div class="modal-body">
+          <h4 style="margin:0 0 10px;">Privacy & Directory Preferences</h4>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;font-size:12px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" checked /> Allow peer members to view my HackerRank achievements
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" checked /> Receive email reminders before registered events
+            </label>
+          </div>
+
+          <!-- Destructive Zone (FR-12) -->
+          <div style="border:1px solid rgba(220,38,38,0.4);background:rgba(220,38,38,0.06);border-radius:10px;padding:16px;">
+            <h4 style="margin:0 0 6px;color:#f87171;">Danger Zone: Delete Account</h4>
+            <p style="font-size:11px;color:#cbb5be;margin:0 0 14px;line-height:1.5;">
+              As defined in the data retention policy, deleting your account will erase your personal details and permanently anonymize your historical contest participations. This action cannot be undone.
+            </p>
+            <button class="button button-small" type="button" id="trigger-delete-account-btn" style="background:var(--red);color:#fff;border:0;">
+              Delete My Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
